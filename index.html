@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Level 19 Unlocked</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root{
+    --black:#0a0a0a;
+    --dark:#141414;
+    --gray:#555;
+    --light:#bdbdbd;
+    --white:#f5f5f5;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:linear-gradient(to bottom,#0a0a0a,#1a1a1a);
+    color:var(--white);
+    font-family:'Press Start 2P', cursive;
+    overflow:hidden;
+    height:100vh;
+}
+
+/* WORLD (3D BACKGROUND) */
+.world{
+    position:absolute;
+    inset:0;
+    perspective:900px;
+    overflow:hidden;
+    z-index:0;
+}
+
+.block{
+    position:absolute;
+    width:60px;
+    height:60px;
+    background:linear-gradient(145deg,#444,#111);
+    border:2px solid #666;
+    transform-style:preserve-3d;
+    animation:spin linear infinite;
+    opacity:0.7;
+}
+
+/* 3D spin */
+@keyframes spin{
+    from{ transform:rotateX(0deg) rotateY(0deg); }
+    to{ transform:rotateX(360deg) rotateY(360deg); }
+}
+
+/* Different depths */
+.b1{ top:15%; left:10%; transform:translateZ(-200px) scale(0.6); animation-duration:8s; }
+.b2{ top:70%; left:15%; transform:translateZ(-400px) scale(0.4); animation-duration:12s; }
+.b3{ top:30%; left:75%; transform:translateZ(-100px) scale(0.8); animation-duration:6s; }
+.b4{ top:80%; left:60%; transform:translateZ(-300px) scale(0.5); animation-duration:10s; }
+.b5{ top:10%; left:50%; transform:translateZ(-250px) scale(0.7); animation-duration:7s; }
+.b6{ top:60%; left:20%; transform:translateZ(-350px) scale(0.6); animation-duration:9s; }
+.b7{ top:40%; left:80%; transform:translateZ(-250px) scale(0.8); animation-duration:8s; }
+.b8{ top:20%; left:40%; transform:translateZ(-400px) scale(0.5); animation-duration:12s; }
+.b9{ top:90%; left:60%; transform:translateZ(-300px) scale(0.7); animation-duration:10s; }
+.b10{ top:50%; left:30%; transform:translateZ(-200px) scale(0.6); animation-duration:8s; }
+.b11{ top:20%; left:70%; transform:translateZ(-400px) scale(0.4); animation-duration:12s; }
+.b12{ top:80%; left:40%; transform:translateZ(-300px) scale(0.5); animation-duration:10s; }
+.b13{ top:10%; left:60%; transform:translateZ(-250px) scale(0.7); animation-duration:7s; }
+.b14{ top:60%; left:80%; transform:translateZ(-350px) scale(0.6); animation-duration:9s; }
+.b15{ top:40%; left:20%; transform:translateZ(-250px) scale(0.8); animation-duration:8s; }
+.b16{ top:20%; left:50%; transform:translateZ(-400px) scale(0.5); animation-duration:12s; }
+.b17{ top:90%; left:30%; transform:translateZ(-300px) scale(0.7); animation-duration:10s; }
+.b18{ top:50%; left:70%; transform:translateZ(-200px) scale(0.6); animation-duration:8s; }
+
+/* LOADING SCREEN */
+#loading{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:#000;
+    z-index:20;
+}
+
+.loading-text{
+    margin-bottom:30px;
+    font-size:1rem;
+}
+
+.bar{
+    width:350px;
+    height:30px;
+    border:4px solid white;
+}
+
+.progress{
+    width:0%;
+    height:100%;
+    background:white;
+}
+
+/* MAIN CONTENT */
+#main{
+    display:none;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+    position:relative;
+    z-index:10;
+}
+
+.day{
+    color:#999;
+    margin-bottom:40px;
+    font-size:0.8rem;
+}
+
+.title{
+    font-size:4rem;
+    line-height:1.3;
+    text-shadow:4px 4px 0 #666, 8px 8px 0 #222;
+    animation:pulse 2s infinite;
+}
+
+.subtitle{
+    margin-top:40px;
+    color:#bdbdbd;
+}
+
+/* STATS */
+.stats{
+    margin-top:60px;
+    border:4px solid #666;
+    background:#111;
+    padding:25px;
+    text-align:left;
+    max-width:700px;
+}
+
+.stats p{
+    margin:15px 0;
+    font-size:0.75rem;
+    color:#ddd;
+}
+
+/* ANIMATION */
+@keyframes pulse{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.03); }
+}
+
+/* ACHIEVEMENT */
+.achievement{
+    position:fixed;
+    top:20px;
+    right:-400px;
+    background:#222;
+    border:4px solid #777;
+    padding:20px;
+    transition:1s;
+    z-index:50;
+}
+
+.achievement.show{
+    right:20px;
+}
+
+.achievement h3{
+    font-size:0.8rem;
+    margin-bottom:10px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .title{ font-size:2rem; }
+    .bar{ width:280px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 3D WORLD -->
+<div class="world">
+    <div class="block b1"></div>
+    <div class="block b2"></div>
+    <div class="block b3"></div>
+    <div class="block b4"></div>
+    <div class="block b5"></div>
+    <div class="block b6"></div>
+    <div class="block b7"></div>
+    <div class="block b8"></div>
+    <div class="block b9"></div>
+    <div class="block b10"></div>
+    <div class="block b11"></div>
+    <div class="block b12"></div>
+    <div class="block b13"></div>
+    <div class="block b14"></div>
+    <div class="block b15"></div>
+    <div class="block b16"></div>
+    <div class="block b17"></div>
+    <div class="block b18"></div>
+</div>
+
+<!-- LOADING -->
+<div id="loading">
+    <div class="loading-text">Loading World...</div>
+    <div class="bar">
+        <div class="progress"></div>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+    <div class="day">DAY 6935 • SURVIVAL MODE</div>
+
+    <div class="title">IT'S MY<br>BIRTHDAY</div>
+
+    <div class="subtitle">LEVEL 19 UNLOCKED</div>
+
+    <div class="stats">
+        <p>PLAYER: DIDINTLE</p>
+        <p>AGE: 19</p>
+        <p>PROJECTS BUILT: MANY</p>
+        <p>RESPAWNS USED: TOO MANY TO COUNT</p>
+    </div>
+
+</div>
+
+<!-- ACHIEVEMENT -->
+<div class="achievement" id="achievement">
+    <h3>Achievement Get!</h3>
+    <p>Another Year!</p>
+</div>
+
+<script>
+const progress = document.querySelector(".progress");
+const loading = document.getElementById("loading");
+const main = document.getElementById("main");
+const achievement = document.getElementById("achievement");
+
+let width = 0;
+
+const load = setInterval(() => {
+    width += 2;
+    progress.style.width = width + "%";
+
+    if(width >= 100){
+        clearInterval(load);
+
+        setTimeout(() => {
+            loading.style.display = "none";
+            main.style.display = "flex";
+
+            setTimeout(() => {
+                achievement.classList.add("show");
+            },1000);
+
+        },500);
+    }
+},40);
+</script>
+
+</body>
+</html>
